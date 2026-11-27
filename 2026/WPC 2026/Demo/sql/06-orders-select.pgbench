@@ -1,0 +1,2 @@
+\set cid random(1, 100000)
+select count(*), max(created_at) from orders where customer_id = :cid;
