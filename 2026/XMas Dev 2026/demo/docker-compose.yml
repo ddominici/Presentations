@@ -1,0 +1,44 @@
+name: grinch-vector-demo
+
+services:
+  sqlserver:
+    build:
+      context: ./certs
+      dockerfile: ../docker/sqlserver/Dockerfile
+    image: grinch/sqlserver2025-fts:latest
+    platform: linux/amd64
+    container_name: grinch-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD:-Grinch!2025rubaNatale}"
+      MSSQL_MEMORY_LIMIT_MB: "4096"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+      - ./sql:/sql:ro
+    depends_on:
+      - ollama-proxy
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  ollama-proxy:
+    image: caddy:2
+    container_name: grinch-ollama-proxy
+    environment:
+      OLLAMA_UPSTREAM: "${OLLAMA_UPSTREAM:-host.docker.internal:11434}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "11435:11435"
+    volumes:
+      - ./docker/proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+
+volumes:
+  sqldata:

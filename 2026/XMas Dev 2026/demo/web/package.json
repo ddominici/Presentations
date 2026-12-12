@@ -1,0 +1,29 @@
+{
+  "name": "grinchshop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GrinchShop: demo SQL Server 2025 / Azure SQL Database - vector, hybrid e trigram search",
+  "scripts": {
+    "dev": "next dev -p 8025",
+    "build": "next build",
+    "start": "next start -p 8025",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mssql": "^12.8.4",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

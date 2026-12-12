@@ -1,0 +1,21 @@
+# Proxy HTTPS davanti a Ollama: SQL Server 2025 chiama solo endpoint HTTPS.
+# Ollama gira nativo sul Mac (GPU Metal), il proxy lo raggiunge via host.docker.internal.
+{
+	auto_https off
+	admin off
+}
+
+:11435 {
+	tls /certs/ollama-proxy.crt /certs/ollama-proxy.key
+	reverse_proxy {$OLLAMA_UPSTREAM} {
+		# Ollama accetta Host locali: evitiamo il 403 sugli host "esterni"
+		header_up Host localhost:11434
+		transport http {
+			read_timeout 300s
+		}
+	}
+	log {
+		output stdout
+		format console
+	}
+}
